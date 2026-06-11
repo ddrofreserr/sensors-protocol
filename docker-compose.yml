@@ -1,0 +1,16 @@
+services:
+  sensors-protocol:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sensors-protocol:latest
+    restart: unless-stopped
+    environment:
+      NOISE_RISE_PCT: ${NOISE_RISE_PCT:-30}
+      NOISE_DROP_PCT: ${NOISE_DROP_PCT:--30}
+      TEMP_RISE_C: ${TEMP_RISE_C:-3}
+      TEMP_DROP_C: ${TEMP_DROP_C:--3}
+      TEMP_HIGH_C: ${TEMP_HIGH_C:-50}
+      APP_MODE: ${APP_MODE:-prod}
+    ports:
+      - "8501:8501"
